@@ -10,8 +10,9 @@ import { SectionHeader } from "@/components/marketing/section-header";
 import { SplitSection } from "@/components/marketing/split-section";
 
 const team = [
-  { name: "Chris Schmitt", role: "Strategy & Consulting", description: "Chris leads client partnerships and automation strategy, working with leadership teams to find the processes worth transforming and define what success looks like.", image: "/images/company/team/chris.jpg", linkedin: "https://www.linkedin.com/in/chris-schmitt-92086442/" },
-  { name: "Phi Tran", role: "Engineering & AI", description: "Phi leads engineering, spanning automation, AI, and data, from the first prototype through deployment and ongoing support.", image: "/images/company/team/phitran.jpg", linkedin: "https://www.linkedin.com/in/phi-tran-m-s/" },
+  { name: "Chris Schmitt", role: "Strategy & Consulting", image: "/images/company/team/chris.jpg", linkedin: "https://www.linkedin.com/in/chris-schmitt-92086442/" },
+  { name: "Phi Tran", role: "Engineering & AI", image: "/images/company/team/phitran.jpg", linkedin: "https://www.linkedin.com/in/phi-tran-m-s/" },
+  { name: "Sam Tran", role: "Strategy & Consulting", image: "/images/company/team/sam.jpeg", linkedin: "https://www.linkedin.com/in/htsam22/", zoom: true },
 ];
 
 export default function AboutUsPage() {
@@ -25,24 +26,31 @@ export default function AboutUsPage() {
 
       <Section className="pt-0 sm:pt-0 lg:pt-0" aria-labelledby="team-title">
         <SectionHeader id="team-title" title="Our team" description="The people connecting business goals with what technology makes possible." />
-        <div className="grid gap-11 md:grid-cols-2 md:gap-8 lg:gap-12">
+        <div className="grid gap-11 md:grid-cols-3 md:gap-8 lg:gap-12">
           {team.map(member => (
-            <article key={member.name}>
-              <Media src={member.image} alt={member.name} sizes="half" className="aspect-[4/3]" imgClassName="object-[center_30%]" />
-              <div className="mt-6 flex items-center justify-between gap-5">
+            <article key={member.name} className="mx-auto w-full max-w-80">
+              <Media
+                src={member.image}
+                alt={member.name}
+                sizes="(min-width: 768px) and (max-width: 1152px) 30vw, 320px"
+                className="aspect-square rounded-full"
+                imgClassName={member.zoom ? "translate-y-[3%] scale-110" : "object-[center_30%]"}
+              />
+              <div className="mt-6 flex min-h-11 items-center justify-between gap-5">
                 <Heading as="h3" size="lg">{member.name}</Heading>
-                <a
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${member.name} on LinkedIn`}
-                  className="grid size-11 place-items-center rounded-sm border border-border-strong text-muted-foreground transition-colors duration-200 hover:border-foreground/40 hover:text-foreground"
-                >
-                  <ArrowUpRight size={18} />
-                </a>
+                {member.linkedin && (
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} on LinkedIn`}
+                    className="grid size-11 place-items-center rounded-sm border border-border-strong text-muted-foreground transition-colors duration-200 hover:border-foreground/40 hover:text-foreground"
+                  >
+                    <ArrowUpRight size={18} />
+                  </a>
+                )}
               </div>
-              <Text size="caption" className="mt-2 mb-4 text-brand-violet">{member.role}</Text>
-              <Text>{member.description}</Text>
+              <Text size="caption" className="mt-2 text-brand-violet">{member.role}</Text>
             </article>
           ))}
         </div>
