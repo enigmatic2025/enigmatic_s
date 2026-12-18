@@ -25,7 +25,7 @@ export default function AboutUsPage() {
       />
 
       <Section className="pt-0 sm:pt-0 lg:pt-0" aria-labelledby="team-title">
-        <SectionHeader id="team-title" title="Our team" description="The people connecting business goals with what technology makes possible." />
+        <SectionHeader id="team-title" title="Our team" />
         <div className="grid gap-11 md:grid-cols-3 md:gap-8 lg:gap-12">
           {team.map(member => (
             <article key={member.name} className="mx-auto w-full max-w-80">
