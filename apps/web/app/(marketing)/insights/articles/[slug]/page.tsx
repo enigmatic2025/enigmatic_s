@@ -31,13 +31,15 @@ export default async function InsightPostPage({ params }: { params: Promise<{ sl
               <span>{post.readTime}</span>
             </div>
             <Heading as="h1" size="cta" className="mt-6">{post.title}</Heading>
-            <div className="mt-8 flex items-center gap-3">
-              <div className="grid size-10 place-items-center rounded-full border border-border-strong bg-surface-1"><User size={18} aria-hidden /></div>
-              <div className="flex flex-col">
-                <span className="text-body-sm font-medium">{post.author}</span>
-                <span className="text-caption text-subtle">Author</span>
+            {post.author && (
+              <div className="mt-8 flex items-center gap-3">
+                <div className="grid size-10 place-items-center rounded-full border border-border-strong bg-surface-1"><User size={18} aria-hidden /></div>
+                <div className="flex flex-col">
+                  <span className="text-body-sm font-medium">{post.author}</span>
+                  <span className="text-caption text-subtle">Author</span>
+                </div>
               </div>
-            </div>
+            )}
           </div>
           {post.image && <Media src={post.image} alt="" priority scrim className="mt-12 aspect-[16/9] sm:aspect-[21/9]" />}
         </header>

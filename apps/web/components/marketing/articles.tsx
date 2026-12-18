@@ -26,7 +26,7 @@ export function ArticleFeature({ post }: { post: Post }) {
         <Meta items={[post.category, post.readTime]} />
         <Heading className="my-5 decoration-1 underline-offset-[6px] group-hover:underline">{post.title}</Heading>
         <Text>{post.excerpt}</Text>
-        <div className="mt-6"><Meta items={[post.author, post.date]} accent={false} /></div>
+        <div className="mt-6"><Meta items={post.author ? [post.author, post.date] : [post.date]} accent={false} /></div>
         <span className="mt-7 inline-flex items-center gap-3 text-body-sm font-medium">
           Read the article
           <ArrowRight size={16} aria-hidden className="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />

@@ -5,7 +5,7 @@ export const insightPostsEn = [
         title: "The Human Element in Thoughtful AI Adoption",
         excerpt: "An exploration of why oversimplifying human roles and rushing to automate them can lead to unexpected losses in business value.",
         date: "November 9, 2025",
-        author: "Phi Tran",
+        author: null,
         category: "AI & Strategy",
         readTime: "8 min read",
         image: "/images/insights/ai.jpg",

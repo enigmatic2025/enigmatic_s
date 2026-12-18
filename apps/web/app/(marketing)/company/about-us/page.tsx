@@ -35,8 +35,8 @@ export default function AboutUsPage() {
               <Media
                 src={member.image}
                 alt={member.name}
-                sizes="(min-width: 768px) and (max-width: 1152px) 30vw, 320px"
-                className="aspect-square rounded-full"
+                sizes="(min-width: 768px) and (max-width: 1152px) 18vw, 192px"
+                className="mx-auto aspect-square w-3/5 rounded-full"
                 imgClassName={member.zoom ? "translate-y-[3%] scale-110" : "object-[center_30%]"}
               />
               <div className="mt-6 flex min-h-11 items-center justify-between gap-5">
