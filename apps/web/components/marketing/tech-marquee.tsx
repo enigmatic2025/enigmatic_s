@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 type Tech = { key: string; icon: SimpleIcon; name: string };
 
 /**
- * A quiet, continuously scrolling band of monochrome tool marks with names.
+ * A continuously scrolling band of technology logos in their brand colors.
  * The list is rendered twice for a seamless loop (the copy is hidden from
  * assistive tech), pauses on hover, and becomes a static wrapped row when the
  * visitor prefers reduced motion.
@@ -29,7 +29,7 @@ export function TechMarquee({ items, label, note, className }: { items: readonly
                   duplicate && "motion-reduce:hidden"
                 )}
               >
-                <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">
+                <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill={`#${icon.hex}`}>
                   <path d={icon.path} />
                 </svg>
                 <span className="whitespace-nowrap text-body-sm font-medium tracking-[-0.01em]">{name}</span>

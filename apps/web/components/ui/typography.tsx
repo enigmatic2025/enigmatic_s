@@ -22,15 +22,15 @@ const headingVariants = cva("text-balance text-foreground", {
 type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> &
   VariantProps<typeof headingVariants> & {
     as?: "h1" | "h2" | "h3" | "h4";
-    /** Second line rendered in the brand gradient. */
+    /** Optional second line in the same color as the first. */
     accent?: React.ReactNode;
   };
 
 export function Heading({ as: Tag = "h2", size, accent, className, children, ...props }: HeadingProps) {
   return (
-    <Tag className={cn(headingVariants({ size }), className)} {...props}>
+    <Tag className={cn(headingVariants({ size }), Tag === "h1" && "text-black dark:text-foreground", className)} {...props}>
       {children}
-      {accent && <><br /><span className="text-gradient-brand">{accent}</span></>}
+      {accent && <><br />{accent}</>}
     </Tag>
   );
 }

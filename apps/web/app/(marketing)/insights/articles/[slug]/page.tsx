@@ -41,7 +41,15 @@ export default async function InsightPostPage({ params }: { params: Promise<{ sl
               </div>
             )}
           </div>
-          {post.image && <Media src={post.image} alt="" priority scrim className="mt-12 aspect-[16/9] sm:aspect-[21/9]" />}
+          {post.image && (
+            <Media
+              src={post.image}
+              alt=""
+              priority
+              scrim
+              className={post.image.endsWith(".svg") ? "mx-auto mt-12 aspect-square max-w-lg" : "mt-12 aspect-[16/9] sm:aspect-[21/9]"}
+            />
+          )}
         </header>
         <div className="wrap">
           <Prose html={post.content} className="mx-auto max-w-[720px] py-14 lg:py-20" />

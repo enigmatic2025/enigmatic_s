@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 import { contactHref, contactLabel, navLinks, siteName } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function Header() {
   const pathname = usePathname();
@@ -32,7 +31,6 @@ export function Header() {
           ))}
         </div>
         <div className="flex items-center gap-2 lg:gap-3">
-          <ThemeToggle className="size-11 lg:size-9" />
           <Button asChild size="sm" className="hidden lg:inline-flex">
             <a href={contactHref}>{contactLabel}<ArrowRight size={14} /></a>
           </Button>

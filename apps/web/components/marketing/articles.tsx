@@ -20,7 +20,13 @@ export function ArticleFeature({ post }: { post: Post }) {
   return (
     <Link href={`/insights/articles/${post.slug}`} className="group grid items-center gap-8 border-t border-border pt-8 md:grid-cols-[1.15fr_1fr] lg:gap-12">
       {post.image
-        ? <Media src={post.image} alt="" sizes="half" className="aspect-[4/3]" imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.02]" />
+        ? <Media
+            src={post.image}
+            alt=""
+            sizes="half"
+            className="aspect-[4/3]"
+            imgClassName={post.image.endsWith(".svg") ? "object-contain" : "transition-transform duration-500 ease-out group-hover:scale-[1.02]"}
+          />
         : <div className="aspect-[4/3] rounded-md bg-surface-1" />}
       <div>
         <Meta items={[post.category, post.readTime]} />

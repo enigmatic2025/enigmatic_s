@@ -8,7 +8,8 @@ export const insightPostsEn = [
         author: null,
         category: "AI & Strategy",
         readTime: "8 min read",
-        image: "/images/insights/ai.jpg",
+        image: "/images/insights/ai.svg",
+        socialImage: "/images/insights/ai-social.png",
         content: `
       <p>Recently I came across an article in The Conversation titled "The Doorman Fallacy: Why Careless Adoption of AI Backfires So Easily." It captured something I've seen in many businesses today: the belief that if a job can be described simply, it can be automated, and that this will automatically improve efficiency.</p>
 

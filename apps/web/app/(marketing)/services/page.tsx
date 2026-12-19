@@ -75,7 +75,7 @@ export default function ServicesPage() {
         accent="To automation that lasts."
         description="Automation strategy, process automation, AI, and data: one partner from the first assessment to a solution your teams rely on."
         actions={<Button asChild><a href={contactHref}>{contactLabel}<ArrowRight size={17} /></a></Button>}
-        media={<ParallaxPhoto src="/images/home/freight.jpg" alt="An aerial view of shipping containers in a freight terminal." />}
+        media={<ParallaxPhoto src="/images/home/services.svg" alt="Two people discussing a document at a desk." />}
       />
 
       <Section aria-labelledby="services-title">
@@ -91,7 +91,7 @@ export default function ServicesPage() {
         <div className="space-y-10">
           {phases.map(phase => (
             <div key={phase.title}>
-              <Heading as="h3" size="sm" className="mb-3 text-brand-violet">{phase.title}</Heading>
+              <Heading as="h3" size="sm" className="mb-3">{phase.title}</Heading>
               <Text size="sm" className="mb-6">{phase.note}</Text>
               {phase.steps.map((step, i) => (
                 <Disclosure key={step.title} number={phase.offset + i} title={step.title} defaultOpen={i === 0}>

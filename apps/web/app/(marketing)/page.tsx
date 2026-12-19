@@ -57,7 +57,12 @@ export default function Home() {
         title="Less busywork."
         accent="More possibility."
         description={intro}
-        media={<ParallaxPhoto src="/images/home/corporate.jpg" alt="Glass office towers viewed from street level." />}
+        media={
+          <ParallaxPhoto
+            src="/images/home/logistics.svg"
+            alt="Illustration of warehouses, trucks, and conveyor belts at a logistics facility."
+          />
+        }
         actions={<>
           <Button asChild><a href={contactHref}>{contactLabel}<ArrowRight size={17} /></a></Button>
           <Button asChild variant="link"><a href="#in-practice">See automation in practice<ArrowDown size={16} /></a></Button>
@@ -126,10 +131,11 @@ export default function Home() {
         aside={<>
           <Button asChild variant="link" className="mt-7"><Link href="/services">Our delivery approach<ArrowRight size={16} /></Link></Button>
           <Media
-            src="/images/home/stat3.jpg"
-            alt="A person working on a laptop at a desk, viewed from above."
+            src="/images/home/desk.svg"
+            alt="A person working at a desk with a computer and stacks of books."
             sizes="half"
-            className="mt-8 aspect-video md:aspect-[2/1]"
+            className="mt-8 aspect-square w-full bg-transparent"
+            imgClassName="object-contain"
           />
         </>}
       >

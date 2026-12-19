@@ -24,6 +24,7 @@ There are no unit tests yet and no CI; run lint and the build before pushing.
 ## Know before you change things
 
 - `lib/site.ts` holds the site URL; `app/(internal)/styleguide` is the in-site style guide. Match it.
+- Keep marketing page titles black on both lines. Use the `Heading` component’s `accent` prop for the line break. Preserve the original colors of SVG illustrations and third-party logos.
 - Nodal (`github.com/enigmatic2025/nodal`) is a separate repo with its own AGENTS.md.
 
 ## Rules for every agent

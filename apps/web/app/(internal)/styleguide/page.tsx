@@ -90,8 +90,9 @@ export default function StyleguidePage() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 h-16 rounded-md" style={{ background: "var(--gradient-brand)" }} />
-            <p className="mt-2 font-mono text-micro text-muted-foreground">gradient-brand · headline accent only</p>
+            <p className="mt-4 text-caption text-muted-foreground">
+              Keep both lines of marketing page titles black. Preserve the original colors of SVG illustrations and third-party logos.
+            </p>
           </Block>
 
           <Block title="Type scale" note="Aspekta. Each step bundles size, line-height, tracking, and weight.">
@@ -102,7 +103,6 @@ export default function StyleguidePage() {
                   <p className={`${cls} truncate`}>{sample}</p>
                 </div>
               ))}
-              <p className="text-display"><span className="text-gradient-brand">More possibility.</span></p>
             </div>
           </Block>
 

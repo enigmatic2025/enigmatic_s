@@ -1,11 +1,19 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
-/** Light/dark via a class on <html>. Defaults to the visitor's system; a choice made with the toggle is remembered. */
+/** Only the internal style guide follows the saved or system theme. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const isStyleGuide = usePathname() === "/styleguide";
   return (
-    <NextThemesProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <NextThemesProvider
+      attribute="class"
+      forcedTheme={isStyleGuide ? undefined : "light"}
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
       {children}
     </NextThemesProvider>
   );

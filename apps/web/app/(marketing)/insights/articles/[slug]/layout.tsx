@@ -13,19 +13,21 @@ export async function generateMetadata({
     return { title: "Article Not Found" };
   }
 
+  const images = [post.socialImage || post.image || "/images/brand/brand-image.jpg"];
+
   return {
     title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      images: post.image ? [post.image] : ["/images/brand/brand-image.jpg"],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: post.image ? [post.image] : ["/images/brand/brand-image.jpg"],
+      images,
     },
   };
 }

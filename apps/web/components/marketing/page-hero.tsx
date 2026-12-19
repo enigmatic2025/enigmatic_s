@@ -3,7 +3,7 @@ import { Heading, Text } from "@/components/ui/typography";
 
 type PageHeroProps = {
   title: React.ReactNode;
-  /** Second headline line, rendered in the brand gradient. */
+  /** Optional second headline line. */
   accent?: React.ReactNode;
   description: React.ReactNode;
   /** Buttons / links shown beside the lead on desktop. */
