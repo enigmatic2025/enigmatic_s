@@ -12,7 +12,6 @@ import { SplitSection } from "@/components/marketing/split-section";
 const team = [
   { name: "Chris Schmitt", role: "Strategy & Consulting", image: "/images/company/team/chris.jpg", linkedin: "https://www.linkedin.com/in/chris-schmitt-92086442/" },
   { name: "Phi Tran", role: "Engineering & AI", image: "/images/company/team/phitran.jpg", linkedin: "https://www.linkedin.com/in/phi-tran-m-s/" },
-  { name: "Sam Tran", role: "Strategy & Consulting", image: "/images/company/team/sam.jpeg", linkedin: "https://www.linkedin.com/in/htsam22/", zoom: true },
 ];
 
 export default function AboutUsPage() {
@@ -29,15 +28,15 @@ export default function AboutUsPage() {
           id="team-title"
           title="Our team"
         />
-        <div className="grid gap-11 md:grid-cols-3 md:gap-8 lg:gap-12">
+        <div className="mx-auto grid max-w-3xl gap-11 md:grid-cols-2 md:gap-8 lg:gap-12">
           {team.map(member => (
             <article key={member.name} className="mx-auto w-full max-w-80">
               <Media
                 src={member.image}
                 alt={member.name}
-                sizes="(min-width: 768px) and (max-width: 1152px) 18vw, 192px"
+                sizes="192px"
                 className="mx-auto aspect-square w-3/5 rounded-full"
-                imgClassName={member.zoom ? "translate-y-[3%] scale-110" : "object-[center_30%]"}
+                imgClassName="object-[center_30%]"
               />
               <div className="mt-6 flex min-h-11 items-center justify-between gap-5">
                 <Heading as="h3" size="lg">{member.name}</Heading>
